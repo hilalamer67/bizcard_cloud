@@ -74,7 +74,9 @@ class _CardsListScreenState extends State<CardsListScreen> {
             // ===== Read: a live stream from Firestore =====
             child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               // TODO 4: the cards, newest first, as a live stream
-              stream: CardsDb.cards.orderBy('createdAt', descending: true).snapshots(),
+              stream: CardsDb.cards
+                  .orderBy('createdAt', descending: true)
+                  .snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(child: Text('Firestore: ${snapshot.error}'));
@@ -84,9 +86,11 @@ class _CardsListScreenState extends State<CardsListScreen> {
                 }
                 // TODO 5: turn every document in snapshot.data!.docs
                 //         into a BizCard
-                final cards = <BizCard>[for (final doc in snapshot.data!.docs)BizCard.fromDoc(doc)];
+                final cards = <BizCard>[
+                  for (final doc in snapshot.data!.docs) BizCard.fromDoc(doc),
+                ];
                 // TODO 6: how many cards? for example: '3 כרטיסים בענן'
-                final countText = '${ cards.length} כרטיסים בענן';
+                final countText = '${cards.length} כרטיסים בענן';
                 return Column(
                   children: [
                     Text(countText),
@@ -100,6 +104,13 @@ class _CardsListScreenState extends State<CardsListScreen> {
                               subtitle: Text(card.job),
                               onTap: () {
                                 // TODO 7: open CardScreen with this card
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        CardScreen(card: card),
+                                  ),
+                                );
                               },
                               onLongPress: () {
                                 // TODO 11: ask to delete this card
